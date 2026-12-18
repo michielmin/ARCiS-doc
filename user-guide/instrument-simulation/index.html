@@ -943,6 +943,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instrument simulation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -959,6 +977,86 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#noise-model-for-direct-imaging-with-hwo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noise model for direct imaging with HWO
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Noise model for direct imaging with HWO">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stellar-photons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stellar photons
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instrument-and-coronagraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instrument and coronagraph
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exozodiacal-dust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exozodiacal dust
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thermal-emission-of-the-telescope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thermal emission of the telescope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1438,6 +1536,75 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#noise-model-for-direct-imaging-with-hwo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noise model for direct imaging with HWO
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Noise model for direct imaging with HWO">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stellar-photons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stellar photons
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instrument-and-coronagraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instrument and coronagraph
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exozodiacal-dust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exozodiacal dust
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thermal-emission-of-the-telescope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thermal emission of the telescope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1480,7 +1647,7 @@ photon noise and is meant to get a very rough estimate of the expected performan
 <tbody>
 <tr>
 <td><code>name</code></td>
-<td><code>ARIEL</code>, <code>JWST</code>, <code>MIRI</code>, <code>NIRSPEC</code>, <code>WFC3</code>, <code>HWO</code>, or the name of a file with an instrument simulation in ExoSim format</td>
+<td><code>ARIEL</code>, <code>JWST</code>, <code>MIRI</code>, <code>NIRSPEC</code>, <code>WFC3</code>, <code>HWO</code> (direct imaging, see <a href="#noise-model-for-direct-imaging-with-hwo">below</a>), <code>HWOTRANS</code> (HWO transits), or the name of a file with an instrument simulation in ExoSim format</td>
 </tr>
 <tr>
 <td><code>ntrans</code></td>
@@ -1500,6 +1667,95 @@ and integration time. The format matches the <a href="../retrieval/#observation-
 format</a>, so the output can be used directly as input for
 a test retrieval.</p>
 <p>For HWO, the exozodi level (in zodis) is set with <code>exozodi</code> (default 3).</p>
+<h2 id="noise-model-for-direct-imaging-with-hwo">Noise model for direct imaging with HWO<a class="headerlink" href="#noise-model-for-direct-imaging-with-hwo" title="Permanent link">&para;</a></h2>
+<p>For <code>HWO</code> the noise on the planet-to-star contrast of the reflected light / emission
+spectrum (<code>obs_emisR_HWO</code>) is a pure photon noise estimate, inspired by
+<a href="https://ui.adsabs.harvard.edu/abs/2025AJ....169...97D">Damiano et al. (2025)</a>. All
+contributions are expressed relative to the stellar flux density <span class="arithmatex">\(F_{\star,\nu}\)</span> as observed
+without a coronagraph. The uncertainty on the contrast <span class="arithmatex">\(F_p/F_\star\)</span> per spectral
+resolution element is</p>
+<div class="arithmatex">\[
+\sigma = \sqrt{\frac{F_p/F_\star + f_\mathrm{HCI} + f_\mathrm{zodi} + f_\mathrm{th}}{f_\mathrm{inst}\,N_{\mathrm{phot},\star}}},
+\]</div>
+<p>with a noise floor of <span class="arithmatex">\(10^{-13}\)</span>. The terms are explained below.</p>
+<h3 id="stellar-photons">Stellar photons<a class="headerlink" href="#stellar-photons" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(N_{\mathrm{phot},\star}\)</span> is the number of stellar photons collected without a coronagraph
+in one resolution element:</p>
+<div class="arithmatex">\[
+N_{\mathrm{phot},\star} = \frac{F_{\star,\nu}}{h}\,\frac{\pi D^2}{4}\,\frac{t_\mathrm{int}}{\mathcal{R}},
+\]</div>
+<p>with <span class="arithmatex">\(D = 7\,\)</span>m the mirror diameter, <span class="arithmatex">\(t_\mathrm{int}\)</span> the integration time and
+<span class="arithmatex">\(\mathcal{R} = \lambda/\Delta\lambda\)</span> the spectral resolution (<span class="arithmatex">\(\mathcal{R}=7\)</span> below
+<span class="arithmatex">\(0.45\,\mu\)</span>m, <span class="arithmatex">\(140\)</span> up to <span class="arithmatex">\(1\,\mu\)</span>m and <span class="arithmatex">\(70\)</span> up to <span class="arithmatex">\(1.85\,\mu\)</span>m). In the code the factor
+<span class="arithmatex">\(1/h\)</span> appears as <span class="arithmatex">\(1.51\cdot10^{7}\)</span> photons s<span class="arithmatex">\(^{-1}\)</span> m<span class="arithmatex">\(^{-2}\)</span> Jy<span class="arithmatex">\(^{-1}\)</span> per unit <span class="arithmatex">\(\ln\lambda\)</span>.</p>
+<h3 id="instrument-and-coronagraph">Instrument and coronagraph<a class="headerlink" href="#instrument-and-coronagraph" title="Permanent link">&para;</a></h3>
+<ul>
+<li><span class="arithmatex">\(f_\mathrm{inst} = 0.2\)</span>: total throughput of the instrument.</li>
+<li><span class="arithmatex">\(f_\mathrm{HCI} = 10^{-10}\)</span>: residual starlight at the location of the planet after the coronagraph.</li>
+</ul>
+<h3 id="exozodiacal-dust">Exozodiacal dust<a class="headerlink" href="#exozodiacal-dust" title="Permanent link">&para;</a></h3>
+<p>According to <a href="https://ui.adsabs.harvard.edu/abs/2021JATIS...7b1205H">Hu et al. (2021)</a>,
+dust at three times the solar system level has half the brightness of an Earth-like planet
+at <span class="arithmatex">\(0.7\,\mu\)</span>m, for <span class="arithmatex">\(d = 6\,\)</span>pc and <span class="arithmatex">\(D = 7\,\)</span>m. The dust signal scales with the PSF size
+squared. Its surface brightness does not depend on distance, while the stellar flux scales
+as <span class="arithmatex">\(d^{-2}\)</span>, so relative to the star it scales as <span class="arithmatex">\(d^2\)</span>:</p>
+<div class="arithmatex">\[
+f_\mathrm{zodi} = 0.5\cdot10^{-10}\left(\frac{N_\mathrm{zodi}}{3}\right)\left(\frac{\lambda}{0.7\,\mu\mathrm{m}}\right)^2\left(\frac{7\,\mathrm{m}}{D}\right)^2\left(\frac{d}{6\,\mathrm{pc}}\right)^2,
+\]</div>
+<p>where <span class="arithmatex">\(N_\mathrm{zodi}\)</span> is set with <code>exozodi</code>.</p>
+<h3 id="thermal-emission-of-the-telescope">Thermal emission of the telescope<a class="headerlink" href="#thermal-emission-of-the-telescope" title="Permanent link">&para;</a></h3>
+<p><em>(Added December 2026.)</em> The telescope optics are modelled as a blackbody at
+<span class="arithmatex">\(T_\mathrm{tel} = 290\,\)</span>K with an effective emissivity <span class="arithmatex">\(\epsilon = 0.1\)</span>, which accounts for
+the cumulative emission of the many reflective surfaces in the telescope and coronagraph.</p>
+<p>The thermal photons are received in a single spatial mode. For a diffraction limited
+telescope observing a point source the étendue of one mode is <span class="arithmatex">\(A\,\Omega = \lambda^2\)</span>, with
+<span class="arithmatex">\(A = \pi D^2/4\)</span> the collecting area. The solid angle on the sky is therefore
+<span class="arithmatex">\(\Omega = 4\lambda^2/(\pi D^2)\)</span>. Thermal and stellar photons are collected over the same
+area <span class="arithmatex">\(A\)</span>, which cancels in the ratio:</p>
+<div class="arithmatex">\[
+f_\mathrm{th} = \epsilon\,\frac{4\lambda^2}{\pi D^2}\,\frac{B_\nu(T_\mathrm{tel})}{F_{\star,\nu}},
+\]</div>
+<p>with <span class="arithmatex">\(B_\nu\)</span> the Planck function. <span class="arithmatex">\(B_\nu\)</span> and <span class="arithmatex">\(F_{\star,\nu}\)</span> are both per unit frequency, so
+the conversion to photons cancels as well.</p>
+<p>For a solar type star at 10 pc and <span class="arithmatex">\(D = 7\,\)</span>m:</p>
+<table>
+<thead>
+<tr>
+<th>λ [µm]</th>
+<th><span class="arithmatex">\(f_\mathrm{th}\)</span></th>
+<th><span class="arithmatex">\(f_\mathrm{zodi}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.5</td>
+<td><span class="arithmatex">\(7\cdot10^{-12}\)</span></td>
+<td><span class="arithmatex">\(6\cdot10^{-10}\)</span></td>
+</tr>
+<tr>
+<td>1.6</td>
+<td><span class="arithmatex">\(5\cdot10^{-11}\)</span></td>
+<td><span class="arithmatex">\(7\cdot10^{-10}\)</span></td>
+</tr>
+<tr>
+<td>1.7</td>
+<td><span class="arithmatex">\(3\cdot10^{-10}\)</span></td>
+<td><span class="arithmatex">\(8\cdot10^{-10}\)</span></td>
+</tr>
+<tr>
+<td>1.8</td>
+<td><span class="arithmatex">\(2\cdot10^{-9}\)</span></td>
+<td><span class="arithmatex">\(9\cdot10^{-10}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The thermal background is negligible below ~1.7 µm, but beyond ~1.75 µm it dominates the
+noise budget. For an Earth twin at 10 pc it increases <span class="arithmatex">\(\sigma\)</span> by a factor ~1.6 at 1.8 µm.
+The result scales linearly with <span class="arithmatex">\(\epsilon\)</span> and depends strongly on <span class="arithmatex">\(T_\mathrm{tel}\)</span>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><span class="arithmatex">\(\epsilon\)</span> and <span class="arithmatex">\(T_\mathrm{tel}\)</span> are currently hard coded in <code>WriteOutput.f</code>.</p>
+</div>
 
 
 
